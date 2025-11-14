@@ -1,0 +1,44 @@
+<!--
+  @file MyCases.html
+  @description
+  Template for the MyCases Lightning Web Component.
+  Displays a list of cases in a scrollable datatable.
+  - If cases are available: shows a scrollable table.
+  - If no cases: shows a "No cases found" message.
+  - If an error occurs: displays an error message.
+-->
+
+<template>
+  <!-- Main Card Container -->
+  <lightning-card title="My Cases" icon-name="standard:case">
+    <div class="slds-p-around_medium" style="min-height: 300px">
+      <!-- Case Data Table (Visible only when cases exist) -->
+      <template if:true={hasCases}>
+        <!-- Scrollable container for datatable -->
+        <div class="table-scroll-container">
+          <lightning-datatable
+            key-field="Id"
+            data={cases}
+            columns={columns}
+            hide-checkbox-column="true"
+          >
+          </lightning-datatable>
+        </div>
+      </template>
+
+      <!-- No Cases Found Message -->
+      <template if:false={hasCases}>
+        <div class="slds-text-align_center slds-text-body_regular">
+          {label.No_cases_found}
+        </div>
+      </template>
+
+      <!-- Error Message Display -->
+      <template if:true={errorMessage}>
+        <div class="slds-text-color_error slds-text-align_center">
+          {errorMessage}
+        </div>
+      </template>
+    </div>
+  </lightning-card>
+</template>

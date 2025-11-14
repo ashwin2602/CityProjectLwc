@@ -1,0 +1,18 @@
+.form-title {
+  font-weight: 700; /* bold */
+  font-size: 1.25rem; /* bigger font */
+  padding: 0.25rem 1rem; /* less vertical padding */
+  margin-top: 0.25rem; /* remove top margin */
+  border-bottom: 1px solid #767676;
+}
+
+:host {
+  /* Remove padding/margin around the card header */
+  --slds-c-card-header-spacing-block-start: 0px;
+  --slds-c-card-header-spacing-block-end: 0px;
+  --slds-c-card-sizing-border: 5px;
+
+  /* Remove padding/margin around the card body */
+  --slds-c-card-body-spacing-block-start: 0px;
+  --slds-c-card-body-spacing-block-end: 0px;
+}

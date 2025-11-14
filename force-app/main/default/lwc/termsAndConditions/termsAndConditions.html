@@ -1,0 +1,126 @@
+<template>
+  <lightning-card class="terms-card">
+    <h2 class="custom-section-title">{label.Terms_Conditions}</h2>
+    <div class="card-body">
+      <section
+        class="terms-content"
+        role="region"
+        aria-label="Terms & Conditions Content"
+        aria-live="assertive"
+      >
+        <h3 class="first-heading">{label.Agreement_to_Terms}</h3>
+        <p>
+          These Terms and Conditions (“Terms”) constitute a legally binding
+          agreement between you (“User”, “you”, or “your”) and the City of New
+          Jersey (“we”, “us”, or “our”), governing your access to and use of our
+          website, its services, functionalities, content, and applications
+          (collectively, the “Site”). By accessing or using our Site, you agree
+          to comply with and be bound by these Terms. If you do not agree to all
+          of these Terms, you must not access or use the Site.
+        </p>
+
+        <h3>{label.Use_of_the_Site}</h3>
+        <p>
+          You must follow all applicable laws when using the Site. You agree not
+          to use the Site for any unlawful purpose or activities, including but
+          not limited to hacking, transmitting harmful or malicious content,
+          interfering with other users’ access, or violating any intellectual
+          property or privacy rights.
+        </p>
+
+        <h3>{label.User_Content}</h3>
+        <p>
+          If you submit or upload content (e.g. feedback, comments, suggestions)
+          to the Site, you grant us a non-exclusive, worldwide, royalty-free,
+          irrevocable, perpetual license to use, reproduce, modify, adapt,
+          publish, translate, distribute, and display such content. You
+          represent and warrant that you have all rights necessary to grant this
+          license and that your content does not violate any third‐party rights.
+        </p>
+
+        <h3>{label.Intellectual_Property}</h3>
+        <p>
+          All content, trademarks, logos, graphics, images, and other material
+          on the Site (“Content”) are owned by us or our licensors, and are
+          protected by copyright, trademark, and other intellectual property
+          laws. You may view and download materials for your personal,
+          non-commercial use only. Any other use, reproduction, distribution, or
+          modification of the Content without our prior written permission is
+          prohibited.
+        </p>
+
+        <h3>{label.Disclaimer_of_Warranties}</h3>
+        <p>
+          The Site and all Content are provided “as is” and “as available”
+          without warranties of any kind, whether express or implied. We do not
+          guarantee that the Site will be always available, secure, error-free,
+          or free of viruses or other harmful components. To the fullest extent
+          permitted by law, we disclaim all warranties, express or implied,
+          including about merchantability, fitness for a particular purpose,
+          accuracy, or non-infringement.
+        </p>
+
+        <h3>{label.Limitation_of_Liability}</h3>
+        <p>
+          To the extent permitted by law, in no event will we, our officers,
+          employees, agents or partners be liable for any indirect, incidental,
+          special, consequential or punitive damages arising out of or in
+          connection with your access, use, or inability to use the Site, even
+          if we have been advised of the possibility of such damages. Our total
+          liability for any claim arising under these Terms will not exceed the
+          amounts you have paid, if any, to us in connection with the Site.
+        </p>
+
+        <h3>{label.Third_Party_Links_and_Services}</h3>
+        <p>
+          The Site may include links to external websites, third-party content,
+          or services that are not operated by us. We do not control, endorse,
+          or assume responsibility for the content, policies, or practices of
+          any third parties. Your use of third-party links is at your own risk,
+          and you should review the terms and policies of those third parties
+          before use.
+        </p>
+
+        <h3>{label.Modifications_to_Terms}</h3>
+        <p>
+          We reserve the right to update or modify these Terms at any time,
+          without prior notice. Changes will be effective immediately upon
+          posting on the Site, and by continuing to use the Site after changes
+          are posted, you agree to be bound by the updated Terms. It’s your
+          responsibility to review these Terms periodically.
+        </p>
+
+        <h3>{label.Governing_Law_Dispute_Resolution}</h3>
+        <p>
+          These Terms shall be governed by and construed in accordance with the
+          laws applicable in your jurisdiction. Any disputes arising from or
+          related to these Terms or your use of the Site shall be subject to the
+          exclusive jurisdiction of the courts located in [Your State / Region /
+          City], unless otherwise required by applicable law.
+        </p>
+
+        <h3>{label.Contact_Information}</h3>
+        <p>
+          If you have any questions about these Terms, you may contact us at:
+          <br />
+          City of New Jersey <br />
+          [Address] <br />
+          [Email] <br />
+          [Phone]
+        </p>
+
+        <div class="slds-m-top_medium">
+          <lightning-button
+            label={label.Button_Back_to_Home}
+            onclick={navigateHome}
+            variant="neutral"
+            icon-name="utility:back"
+            icon-position="left"
+            title="Return to Home Page"
+          >
+          </lightning-button>
+        </div>
+      </section>
+    </div>
+  </lightning-card>
+</template>

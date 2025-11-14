@@ -1,0 +1,176 @@
+<template>
+  <lightning-card class="foia-card">
+    <!-- Page Title -->
+    <h2 class="custom-section-title">{label.Freedom_of_Information_Act}</h2>
+
+      <!-- This page provides comprehensive information about the Freedom of Information Act (FOIA), including your rights, how to submit a request, processing timelines, fees, appeals, and agency responsibilities. It is designed to be fully accessible in accordance with Salesforce accessibility standards. -->
+    <div class="card-body">
+      <section
+        class="foia-content"
+        role="region"
+        aria-label="Freedom of Information Act Content"
+      >
+        <h3 class="first-heading">{label.Overview}</h3>
+        <p>
+          The Freedom of Information Act (FOIA), enacted in 1966, gives the
+          public the right to request access to records from any federal agency.
+          It is a cornerstone of government transparency and accountability.
+          FOIA applies to executive branch departments, agencies, and offices,
+          but not to Congress, the courts, or state and local governments.
+        </p>
+
+        <h3>{label.Your_Rights}</h3>
+        <p>Under FOIA, you have the legal right to:</p>
+        <ul>
+          <li>
+            Request access to federal agency records, subject to exemptions.
+          </li>
+          <li>
+            Receive a response within a reasonable timeframe (generally 20
+            business days).
+          </li>
+          <li>Appeal if your request is denied or if records are withheld.</li>
+          <li>
+            Seek dispute resolution through mediation via the Office of
+            Government Information Services (OGIS).
+          </li>
+        </ul>
+
+        <h3>Exemptions</h3>
+        <p>
+          FOIA recognizes that certain information must remain protected. There
+          are nine exemptions, which cover:
+        </p>
+        <ol>
+          <li>Classified national defense and foreign relations information</li>
+          <li>Internal agency rules and practices</li>
+          <li>Information exempted by other statutes</li>
+          <li>Trade secrets and confidential business information</li>
+          <li>
+            Inter- and intra-agency communications protected by legal privileges
+          </li>
+          <li>Personal privacy</li>
+          <li>Law enforcement records that could interfere with proceedings</li>
+          <li>Financial institution reports</li>
+          <li>Geological and geophysical information (e.g., oil well data)</li>
+        </ol>
+
+        <h3>{label.How_to_Submit_a_Request}</h3>
+        <p>To make a FOIA request:</p>
+        <ul>
+          <li>Clearly describe the records you are seeking.</li>
+          <li>
+            Submit your request directly to the agency’s FOIA office (each
+            agency maintains its own process).
+          </li>
+          <li>Provide your contact details for communication.</li>
+          <li>
+            Specify the format in which you would like to receive the records,
+            if possible.
+          </li>
+        </ul>
+
+        <h3>{label.Processing_Timelines}</h3>
+        <p>
+          Agencies typically respond within 20 business days. Delays may occur
+          if:
+        </p>
+        <ul>
+          <li>The request involves a large number of records.</li>
+          <li>Multiple offices or agencies must be consulted.</li>
+          <li>Records are difficult to locate or review.</li>
+        </ul>
+        <p>
+          In such cases, agencies must notify you of the delay and provide an
+          expected timeline.
+        </p>
+
+        <h3>{label.Fees}</h3>
+        <p>
+          FOIA allows agencies to charge fees for search, duplication, and
+          review of records. However:
+        </p>
+        <ul>
+          <li>
+            Requests by news media, educational institutions, or non-commercial
+            researchers are often exempt from fees.
+          </li>
+          <li>
+            Requesters may ask for a fee waiver if disclosure is in the public
+            interest.
+          </li>
+        </ul>
+
+        <h3>{label.Appeals_Dispute_Resolution}</h3>
+        <p>If your request is denied or partially withheld:</p>
+        <ul>
+          <li>You may file an administrative appeal with the same agency.</li>
+          <li>
+            You may seek mediation through the Office of Government Information
+            Services (OGIS).
+          </li>
+          <li>
+            As a last resort, you may pursue judicial review in federal court.
+          </li>
+        </ul>
+
+        <h3>{label.Agency_Responsibilities}</h3>
+        <p>Under FOIA, agencies must:</p>
+        <ul>
+          <li>Proactively disclose frequently requested records online.</li>
+          <li>Maintain FOIA reference guides to assist the public.</li>
+          <li>
+            Provide request tracking numbers for monitoring request status.
+          </li>
+        </ul>
+
+        <h3>{label.Accessibility_Commitment}</h3>
+        <p>
+          In line with Salesforce accessibility standards, this page ensures:
+        </p>
+        <ul>
+          <li>
+            <strong>{label.Keyboard_Navigation}:</strong> All interactive
+            elements, including buttons and links, are fully usable with
+            Tab/Shift+Tab.
+          </li>
+          <li>
+            <strong>{label.Screen_Reader_Support}:</strong> Content is
+            structured with semantic HTML, ARIA roles, and alt text for
+            compatibility with JAWS, NVDA, and VoiceOver.
+          </li>
+          <li>
+            <strong>{label.Color_Contrast}:</strong> SLDS tokens guarantee WCAG
+            2.1 AA compliance.
+          </li>
+          <li>
+            <strong>{label.Text_Resizing}:</strong> Page adapts up to 200% zoom
+            without breaking layout.
+          </li>
+        </ul>
+
+        <h3>{label.Contact_Information}</h3>
+        <p>
+          For FOIA-related inquiries, please contact: <br />
+          City of New Jersey FOIA Office <br />
+          [Address] <br />
+          [Email] <br />
+          [Phone]
+        </p>
+
+        <!-- Accessible Back button -->
+        <div class="slds-m-top_medium">
+          <lightning-button
+            label={label.Button_Back_to_Home}
+            onclick={navigateHome}
+            variant="neutral"
+            icon-name="utility:back"
+            icon-position="left"
+            title="Return to Home Page"
+          >
+          </lightning-button>
+        </div>
+      </section>
+    </div>
+  </lightning-card>
+</template>

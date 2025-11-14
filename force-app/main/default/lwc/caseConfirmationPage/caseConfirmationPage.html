@@ -1,0 +1,29 @@
+<template>
+  <div class="slds-grid slds-wrap slds-grid_vertical-align-center slds-grid_align-center container">
+    <div class="slds-box slds-theme_default slds-text-align_center confirmation-box">
+
+      <!-- ✅ Animated Circle + Tick -->
+      <div class="checkmark-circle">
+        <svg class="check-svg" viewBox="0 0 120 120" >
+          <!-- full circle -->
+          <circle class="check-circle" cx="60" cy="60" r="48" fill="none"/>
+          <!-- smaller tick -->
+          <path class="check-path" d="M45 65 L58 75 L80 48" fill="none"/>
+        </svg>
+      </div>
+
+      <h1 class="slds-text-heading_large slds-m-top_medium">
+       <!--  Case Created Successfully -->
+        {label.Case_Created_Successfully}
+      </h1>
+
+      <p class="slds-text-body_regular slds-m-top_small">
+        <!-- Our customer support team will contact you soon. -->
+         {label.CaseConfirmationPage_Message}
+      </p>
+
+      <div class="glow-line"></div>
+
+    </div>
+  </div>
+</template>

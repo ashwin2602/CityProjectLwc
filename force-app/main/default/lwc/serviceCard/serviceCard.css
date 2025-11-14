@@ -1,0 +1,97 @@
+/* Service Card Styles */
+.service-card {
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 1px solid #e5e5e5;
+    background-color: rgb(247, 244, 249); 
+    color: #ffffff; /* for text readability */
+    
+}
+
+.custom-description{
+    font-size: 18px;
+}
+
+.service-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px -5px rgba(25, 118, 210, 0.15);
+    border-color: #1976d2;
+}
+
+/* Icon container with default desktop size */
+.icon-container {
+    
+    border-radius: 1rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    margin-bottom: 0.75rem; /* gap below icon */
+}
+
+/* Icon color stays the same */
+.service-icon {
+    --slds-c-icon-color-foreground-default: #1976d2;
+}
+
+/* Responsive grid wrapper */
+.services-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(3, 1fr); /* Desktop: 3 cards per row */
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 cards per row */
+    }
+
+    .icon-container {
+        width: 2.2rem;
+        height: 2.2rem;
+        margin-bottom: 0.65rem;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .services-grid {
+        grid-template-columns: 1fr; /* 1 card per row */
+    }
+
+    .icon-container {
+        width: 2rem;
+        height: 2rem;
+        margin-bottom: 0.5rem;
+    }
+}
+/* Title color black */
+.service-card h3 {
+    color: #000000; /* black */
+}
+
+
+/* Icon container with border */
+.icon-container {
+    width: 8rem; /* container size */
+    height: 8rem;
+    margin: 0 auto 0.75rem auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 4px solid #ffffff; /* white border */
+    border-radius: 50%; /* circular border */
+    box-sizing: border-box; /* ensures border doesn't overflow */
+    background-color: #ffffff; /* optional: makes border area solid */
+}
+
+/* Image inside container */
+.service-image {
+    width: 90%;      /* slightly smaller than container to show border */
+    height: 90%;     
+    object-fit: contain; /* maintains aspect ratio */
+    border-radius: 50%; /* make image circular */
+}

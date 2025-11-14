@@ -1,0 +1,156 @@
+.privacy-card {
+    --slds-c-card-heading-font-weight: 700;
+    --slds-c-card-heading-font-size: 1.5rem;
+}
+
+.card-body {
+    padding: 0 1rem;
+}
+
+ :host {
+    /* --slds-c-card-color-background: lightblue; */
+    --slds-c-card-heading-font-size: 1.25rem;
+    --slds-c-card-sizing-border: 5px;
+    --slds-c-card-heading-font-weight: bold;
+}
+.privacy-content {
+    line-height: 1.6;
+    font-size: 1rem;
+    max-height: 75vh;
+    overflow-y: auto;
+    color: var(--lwc-colorTextDefault, #080707);
+    background-color: var(--lwc-colorBackgroundAlt, #ffffff);
+    padding: 0.5rem;
+}
+
+.custom-section-title {
+    font-size: 1.6rem;
+    text-align: center;
+    font-weight: 700;
+    padding-top: 0 !important; /* ensure no padding at top */
+    margin-top: 0; /* add this line to remove the top margin */
+}
+
+/* Reduce first heading top margin */
+.privacy-content h3.first-heading {
+    margin-top: 0.2rem;  /* very small gap under main title */
+    
+}
+
+.privacy-content h3 {
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.privacy-content p {
+    margin: 0.3rem 0 1rem 0;
+}
+
+
+.custom-section-title {
+    font-size: 1.6rem;
+    text-align: center;
+    font-weight: 700;
+    padding-top: 0 !important;
+    margin-top: 0; 
+    margin-bottom: 0;
+}
+
+
+.privacy-card {
+    --slds-c-card-heading-font-weight: 700;
+    --slds-c-card-heading-font-size: 1.5rem;
+}
+
+/* Body wrapper */
+.card-body {
+    padding: 0 1rem;
+}
+
+/* Privacy Content */
+.privacy-content {
+    line-height: 1.6;
+    font-size: 1rem;
+    max-height: 75vh;
+    overflow-y: auto;
+    color: var(--lwc-colorTextDefault, #080707);
+    background-color: var(--lwc-colorBackgroundAlt, #ffffff);
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+}
+
+/* Main Section Title */
+.custom-section-title {
+    font-size: 1.6rem;
+    text-align: center;
+    font-weight: 700;
+    padding-top: 0 !important;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+/* First heading under Privacy Policy */
+.privacy-content h3.first-heading {
+    margin-top: 0.2rem;
+}
+
+/* All h3 headings */
+.privacy-content h3 {
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+/* Paragraphs */
+.privacy-content p {
+    margin: 0.3rem 0 1rem 0;
+}
+
+/* ------------------ RESPONSIVE STYLES ------------------ */
+
+/* Small devices (phones) */
+@media (max-width: 600px) {
+    .custom-section-title {
+        font-size: 1.3rem;
+    }
+
+    .privacy-content {
+        font-size: 0.9rem;
+        padding: 0.75rem;
+    }
+
+    .privacy-content h3 {
+        font-size: 1rem;
+    }
+}
+
+/* Medium devices (tablets) */
+@media (min-width: 601px) and (max-width: 1024px) {
+    .custom-section-title {
+        font-size: 1.5rem;
+    }
+
+    .privacy-content {
+        font-size: 1rem;
+        padding: 1rem;
+    }
+
+    .privacy-content h3 {
+        font-size: 1.1rem;
+    }
+}
+
+/* Large devices (desktops) */
+@media (min-width: 1025px) {
+    .custom-section-title {
+        font-size: 1.8rem;
+    }
+
+    .privacy-content {
+        font-size: 1.1rem;
+        padding: 1.25rem;
+    }
+
+    .privacy-content h3 {
+        font-size: 1.3rem;
+    }
+}

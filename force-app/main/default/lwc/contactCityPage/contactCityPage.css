@@ -1,0 +1,94 @@
+/* Container: Image + Article */
+.contact-container {
+  width: 100%;
+  margin: 0;
+}
+
+/* Left Column: Image */
+.image-column {
+  padding-left: 0;
+  margin-left: 0;
+}
+
+.responsive-image {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  display: block;
+  max-height: 50vh;
+}
+
+/* Right Column: Article */
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-left: 1.5rem;
+  margin-top: 10px;
+  gap: 0.75rem;
+}
+
+.contact-info p {
+  line-height: 1.5;
+  font-size: 1rem;
+}
+
+/* Datatable Section */
+.datatable-section {
+  width: 100%;
+}
+
+.datatable-container {
+  padding: 1rem;
+}
+
+/* Responsive adjustments */
+@media only screen and (max-width: 1024px) {
+  .contact-container {
+    flex-direction: column;
+  }
+
+  .image-column,
+  .contact-info {
+    width: 100% !important;
+    padding-left: 0;
+    margin-left: 0;
+  }
+
+  .contact-info {
+    padding: 1rem;
+  }
+}
+
+@media only screen and (max-width: 768px) {
+  .responsive-image {
+    max-height: 40vh;
+  }
+
+  .contact-info p {
+    font-size: 0.95rem;
+  }
+
+  .contact-info h2 {
+    font-size: 1.25rem;
+  }
+}
+
+/* Divider between sections */
+.border-divider {
+  border-top: 2px solid #d8dde6; /* SLDS gray border */
+  padding-top: 1.5rem; /* space after border */
+  margin-top: 1.5rem; /* separation from content */
+}
+
+/* Datatable Section */
+.datatable-section {
+  width: 100%;
+}
+
+.datatable-container {
+  padding: 1rem;
+  max-height: 300px; /* 👈 Adjust height as needed (e.g., ~5–6 rows visible) */
+  overflow-y: auto; /* 👈 Enables vertical scrolling */
+  overflow-x: hidden; /* Prevent horizontal scroll unless needed */
+}

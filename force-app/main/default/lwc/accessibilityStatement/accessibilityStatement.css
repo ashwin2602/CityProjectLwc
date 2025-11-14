@@ -1,0 +1,87 @@
+.accessibility-card {
+    --slds-c-card-heading-font-weight: 700;
+    --slds-c-card-heading-font-size: 1.5rem;
+}
+
+.card-body {
+    padding: 0 1rem;
+}
+
+:host {
+    --slds-c-card-heading-font-size: 1.25rem;
+    --slds-c-card-sizing-border: 5px;
+    --slds-c-card-heading-font-weight: bold;
+}
+
+.accessibility-content {
+    line-height: 1.6;
+    font-size: 1rem;
+    max-height: 75vh;
+    overflow-y: auto;
+    color: var(--lwc-colorTextDefault, #080707);
+    background-color: var(--lwc-colorBackgroundAlt, #ffffff);
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+}
+
+.custom-section-title {
+    font-size: 1.6rem;
+    text-align: center;
+    font-weight: 700;
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+}
+
+.accessibility-content h3.first-heading {
+    margin-top: 0.2rem;
+}
+
+.accessibility-content h3 {
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.accessibility-content p, 
+.accessibility-content ul {
+    margin: 0.3rem 0 1rem 0;
+}
+
+/* Responsive styles */
+@media (max-width: 600px) {
+    .custom-section-title {
+        font-size: 1.3rem;
+    }
+    .accessibility-content {
+        font-size: 0.9rem;
+        padding: 0.75rem;
+    }
+    .accessibility-content h3 {
+        font-size: 1.0rem;
+    }
+}
+
+@media (min-width: 601px) and (max-width: 1024px) {
+    .custom-section-title {
+        font-size: 1.5rem;
+    }
+    .accessibility-content {
+        font-size: 1.0rem;
+        padding: 1rem;
+    }
+    .accessibility-content h3 {
+        font-size: 1.1rem;
+    }
+}
+
+@media (min-width: 1025px) {
+    .custom-section-title {
+        font-size: 1.8rem;
+    }
+    .accessibility-content {
+        font-size: 1.1rem;
+        padding: 1.25rem;
+    }
+    .accessibility-content h3 {
+        font-size: 1.3rem;
+    }
+}

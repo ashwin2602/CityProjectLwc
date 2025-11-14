@@ -1,0 +1,87 @@
+<!--
+  @description: Template for FAQ Articles component.
+  Displays FAQs grouped by category with expand/collapse and "See All" toggling functionality.
+  Uses data retrieved from Apex (FAQController.getFAQsByCategory).
+  
+  @file: faqArticles.html
+  @date: 2025-11-06
+-->
+
+<template>
+  <!-- Main card container for FAQ section -->
+  <lightning-card>
+    
+    <!--  FAQ Section Title -->
+    <div class="faq-title">
+      <h1>{label.FAQ_TITLE}</h1>
+      <div class="title-underline"></div>
+    </div>
+
+    <!--  Conditional rendering: Display after data is loaded -->
+    <template if:false={isLoading}>
+
+      <!-- Show FAQs if categories exist -->
+      <template if:true={hasCategories}>
+        <div class="faq-container">
+
+          <!--  Loop through each category returned from Apex -->
+          <template for:each={categories} for:item="cat">
+            <div key={cat.name} class="category-block">
+
+              <!--  Category title (example: "General", "Billing", etc.) -->
+              <h2 class="category-title">{cat.name}</h2>
+
+              <!--  Loop through FAQs under this category -->
+              <!-- Initially shows first 3; expands to all when user clicks 'See All' -->
+              <template for:each={cat.visibleFaqs} for:item="faq">
+                <div key={faq.Id} class="faq-item">
+
+                  <!-- FAQ question header (click to expand/collapse answer) -->
+                  <div class="faq-header"
+                       data-id={faq.Id}
+                       data-category={cat.name}
+                       onclick={toggleFAQ}>
+                    <p class="faq-question">{faq.Title}</p>
+
+                    <!-- Chevron icon indicates expanded/collapsed state -->
+                    <lightning-icon
+                      icon-name={faq.iconName}
+                      size="small"
+                      alternative-text="Expand/Collapse"
+                      class="faq-icon">
+                    </lightning-icon>
+                  </div>
+
+                  <!--  Conditional rendering for expanded FAQ answer -->
+                  <template if:true={faq.expanded}>
+                    <div class="faq-answer">
+                      <lightning-formatted-rich-text 
+                        value={faq.Summary}>
+                      </lightning-formatted-rich-text>
+                    </div>
+                  </template>
+                </div>
+              </template>
+
+              <!-- See All / Show Less button per category -->
+              <div class="see-all-container">
+                <button class="see-all-btn" 
+                        data-name={cat.name} 
+                        onclick={handleSeeAll}>
+                  {cat.toggleLabel}
+                </button>
+              </div>
+            </div>
+          </template>
+        </div>
+      </template>
+
+      <!--  Display message when no FAQs are available -->
+      <template if:false={hasCategories}>
+        <div class="no-faqs">
+          <p>{label.NO_FAQS}</p>
+        </div>
+      </template>
+    </template>
+  </lightning-card>
+</template>

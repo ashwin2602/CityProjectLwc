@@ -1,0 +1,127 @@
+/* Grid layout for services */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Desktop: 3 per row */
+    gap: 1rem;
+    
+}
+
+.card-heading{
+    display: flex;
+    text-align: center;
+    justify-content: center;
+    margin-top: 5px;
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+}
+
+/* Responsive: 2 per row on tablet */
+@media (max-width: 1024px) {
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Responsive: 1 per row on mobile */
+/* Mobile: 1 card per row */
+@media (max-width: 600px) {
+    .services-grid {
+        grid-template-columns: 1fr;
+        justify-items: center; /* centers the card horizontally */
+    }
+
+    .service-grid-item {
+        padding: 0.5rem;
+        width: 90%;  /* ensures card doesn’t stretch full width */
+        max-width: 300px; /* optional: caps the width */
+    }
+}
+
+
+/* Card container stays fixed */
+.service-card {
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 1px solid #e5e5e5;
+    width: 100%;
+    max-width: 300px; /* fixed width */
+    min-height: 220px; /* fixed height */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 1rem;
+    box-sizing: border-box;
+}
+
+/* Card content */
+.service-card h3,
+.service-card p {
+    word-wrap: break-word; /* wrap long words */
+    overflow-wrap: break-word; 
+    margin: 0;
+}
+
+/* Button stays at bottom if needed */
+.service-card .slds-button {
+    margin-top: auto; /* pushes button to bottom */
+}
+
+.hero-section h1{
+  color: #000000; /* black */
+}
+
+
+
+.hero-section {
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    /* padding: 2rem 1rem; */
+    padding:1.5 1rem ;
+    border-radius: 1rem;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* Overlay to make text readable */
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.35); /* dark overlay for contrast */
+    border-radius: 1rem;
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    color: #ffffff; /* white text on image */
+}
+
+.hero-content h1 {
+    margin-bottom: 0.25rem;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+}
+
+.hero-content p {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    text-shadow: 0.5px 0.5px 3px rgba(0,0,0,0.4);
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    .hero-section {
+        padding: 1.5rem 1rem;
+    }
+    .hero-content h1 {
+        font-size: 1.5rem;
+    }
+    .hero-content p {
+        font-size: 1rem;
+    }
+}

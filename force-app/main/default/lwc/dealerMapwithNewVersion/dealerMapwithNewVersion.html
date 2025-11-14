@@ -1,0 +1,115 @@
+<template>
+  <lightning-card title={label.MapWithNewVersion_Title} icon-name="standard:location" class="custom-card-header">
+    <!-- Map with New Version -->
+    <!-- Header Button -->
+    <button slot="actions" class="slds-button slds-button_neutral custom-btn slds-m-right_small"
+      onclick={handleCurrentLocation}>
+      <img src={userPhoto} alt="Location Icon" class="custom-icon" />
+      {label.Use_Current_Location}
+      <!-- Use Current Location -->
+    </button>
+
+    <div class="slds-p-around_medium custom-card-padding">
+      <div class="search-wrapper">
+        <div class="search-container slds-m-bottom_small input-with-icon">
+          <lightning-input label="Search for a place in New Jersey" value={searchTerm} onchange={handleSearchInput}
+            type="search" placeholder={label.EnterNewJerseyLocation} variant="label-hidden" class="search-input-box"
+            aria-describedby="searchInstructions"></lightning-input>
+
+          <!-- placeholder="Enter a New Jersey location..." -->
+
+          <span id="searchInstructions" class="slds-assistive-text">
+            Type to search for locations in New Jersey. Suggestions will appear
+            below.
+          </span>
+
+          <template if:true={suggestions.length}>
+            <div class="modern-suggestions-container" role="listbox" aria-label="Location suggestions">
+              <ul class="suggestion-list">
+                <template for:each={suggestions} for:item="item" for:index="index">
+                  <li key={item.formatted} class="suggestion-item" role="option" aria-selected={selectedSuggestionIndex}
+                    data-index={index} onclick={handleSuggestionClick} onkeydown={handleSuggestionKeydown} tabindex="0">
+                    <div class="slds-media slds-media_center">
+                      <div class="slds-media__body">
+                        <div class="suggestion-text slds-truncate" title={item.formatted}>
+                          {item.formatted}
+                        </div>
+                      </div>
+                    </div>
+                  </li>
+                </template>
+              </ul>
+            </div>
+          </template>
+        </div>
+      </div>
+
+      <div class="location-card slds-m-top_medium slds-p-around_medium">
+        <!-- Neutral Initial Badge -->
+        <template if:true={showInitial}>
+          <div class="neutral-validation-badge" role="status">
+            <div class="badge-animation neutral">
+              <div class="badge-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20">
+                  <circle cx="12" cy="12" r="10" fill="#d8dde6"></circle>
+                  <text x="12" y="16" text-anchor="middle" font-size="12" fill="#3e3e3c">
+                    i
+                  </text>
+                </svg>
+              </div>
+              <div class="badge-content">
+                <span class="badge-text">{label.Search_Required}</span>
+                <span class="badge-subtext">
+                  {label.Search_for_a_location_only_in_New_Jersey}
+                  <!-- Search for a location only in New Jersey -->
+                </span>
+              </div>
+            </div>
+          </div>
+        </template>
+
+        <!-- Success Badge -->
+        <template if:true={isNewJerseyLocation}>
+          <div class="nj-validation-badge" role="status">
+            <div class="badge-animation">
+              <div class="badge-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20">
+                  <path fill="#2e844a" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 
+                 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"></path>
+                </svg>
+              </div>
+              <div class="badge-content">
+                <span class="badge-text">{label.Verified_NJ_Location}</span>
+                <span class="badge-subtext">{label.Within_state_boundaries}</span>
+              </div>
+              <div class="badge-wave" aria-hidden="true"></div>
+            </div>
+          </div>
+        </template>
+
+        <!-- Error Badge -->
+        <template if:true={error}>
+          <div class="error-validation-badge" role="alert">
+            <div class="badge-animation">
+              <div class="badge-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20">
+                  <path fill="#ea001e" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 
+                 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"></path>
+                </svg>
+              </div>
+              <div class="badge-content">
+                <span class="badge-text">{label.Location_Error}</span>
+                <span class="badge-subtext">{label.Outside_New_Jersey_Boundaries}</span>
+              </div>
+              <div class="badge-wave" aria-hidden="true"></div>
+            </div>
+          </div>
+        </template>
+      </div>
+
+      <div class="map-container-wrapper" aria-live="polite" aria-atomic="true">
+        <div class="map-container" role="application" aria-label="Interactive map" tabindex="0"></div>
+      </div>
+    </div>
+  </lightning-card>
+</template>

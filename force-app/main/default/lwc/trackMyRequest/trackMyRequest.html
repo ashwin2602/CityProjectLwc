@@ -1,0 +1,230 @@
+<template>
+  <!--
+    @description
+    Main Lightning Card container for the "Track My Request" functionality.
+    Displays filters, buttons, case results table, and update status modal.
+  -->
+  <lightning-card class="track-card">
+    
+    <!-- Section: Header / Title -->
+    <div class="track-card-title">{label.TRACK_REQUEST_TITLE}</div>
+
+    <!--
+      @section Description Banner
+      Provides a brief message explaining the purpose of this page.
+    -->
+    <div
+      class="slds-box slds-theme_alert-texture slds-theme_info slds-text-align_center slds-m-around_small slds-p-around_medium"
+    >
+      <p class="slds-text-heading_small">
+        Easily track and manage your case requests below. Use filters to refine
+        your results by type, timeline, or location.
+      </p>
+    </div>
+
+    <!--
+      @section Filter Section
+      Contains all filter inputs used to narrow down case records.
+    -->
+    <div class="slds-p-around_medium" style="min-height: 300px">
+      <div class="filters slds-grid slds-wrap slds-gutters slds-m-bottom_small">
+        
+        <!-- Filter: Case Type (Required) -->
+        <div
+          class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 slds-m-bottom_small slds-p-right_small"
+        >
+          <label class="custom-label" for="typeCombo">
+            {label.Case_Type}
+            <span class="req-asterisk" aria-hidden="true">*</span>
+          </label>
+          <lightning-combobox
+            name="type"
+            data-id="typeCombo"
+            aria-label={label.Case_Type}
+            options={typeOptions}
+            value={filters.type}
+            onchange={handleChange}
+          ></lightning-combobox>
+        </div>
+
+        <!-- Filter: Timeline -->
+        <div
+          class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 slds-m-bottom_small slds-p-right_small"
+        >
+          <label class="custom-label">{label.TIMELINE_LABEL}</label>
+          <lightning-combobox
+            class="typeCombo"
+            name="timeline"
+            options={timelineOptions}
+            value={filters.timeline}
+            onchange={handleTimelineChange}
+          ></lightning-combobox>
+        </div>
+
+        <!-- Filter: Case Priority -->
+        <div
+          class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 slds-m-bottom_small slds-p-right_small"
+        >
+          <label class="custom-label">{label.Case_Priority}</label>
+          <lightning-combobox
+            name="priority"
+            options={priorityOptions}
+            value={filters.priority}
+            onchange={handleChange}
+          ></lightning-combobox>
+        </div>
+
+        <!-- Filter: Location (City) -->
+        <div
+          class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 slds-m-bottom_small slds-p-right_small"
+        >
+          <label class="custom-label">{label.Location_address_city}</label>
+          <lightning-input
+            name="location"
+            value={filters.location}
+            onchange={handleChange}
+          ></lightning-input>
+        </div>
+
+        <!--
+          Conditional Filters: Custom Date Range
+          Displayed only when timeline = "Custom"
+        -->
+        <template if:true={showCustomDates}>
+          <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+            <label class="custom-label">{label.FROM_LABEL}</label>
+            <lightning-input
+              type="date"
+              name="fromDate"
+              value={filters.fromDate}
+              onchange={handleChange}
+            ></lightning-input>
+          </div>
+
+          <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+            <label class="custom-label">{label.TO_LABEL}</label>
+            <lightning-input
+              type="date"
+              name="toDate"
+              value={filters.toDate}
+              onchange={handleChange}
+            ></lightning-input>
+          </div>
+        </template>
+      </div>
+
+      <!--
+        @section Action Buttons
+        Contains Apply and Clear buttons, plus case count badge.
+      -->
+      <div class="slds-m-bottom_small slds-text-align_center buttons">
+        <!-- Apply Filters Button -->
+        <lightning-button
+          label={label.BUTTON_APPLY_FILTERS}
+          variant="brand"
+          onclick={applyFilters}
+          disabled={isApplyDisabled}
+        ></lightning-button>
+
+        <!-- Clear Filters Button (Disabled until filters applied) -->
+        <lightning-button
+          label={label.BUTTON_CLEAR}
+          class="slds-m-left_small"
+          variant="brand"
+          onclick={clearFilters}
+          disabled={isClearDisabled}
+        ></lightning-button>
+
+        <!-- Display total number of cases fetched -->
+        <template if:true={rows}>
+          <lightning-badge class="slds-m-left_small myBadge">
+            {rows.length} {label.CASES_BADGE_TEXT}
+          </lightning-badge>
+        </template>
+      </div>
+
+      <!-- Loading Spinner: Visible while data is being fetched -->
+      <template if:true={loading}>
+        <lightning-spinner
+          alternative-text="Loading..."
+          size="medium"
+        ></lightning-spinner>
+      </template>
+
+      <!-- Case Records Table: Displays filtered case data -->
+  <template if:true={showTable}>
+  <div class="scrollable-table">
+    <lightning-datatable
+      data={rows}
+      columns={columns}
+      key-field="Id"
+      onrowaction={handleRowAction}
+      hide-checkbox-column="true"
+    ></lightning-datatable>
+  </div>
+</template>
+
+
+      <!-- No Records Message -->
+      <template if:true={noCasesMessage}>
+        <div class="no-data-message">
+          No cases available for the selected filters.
+        </div>
+      </template>
+    </div>
+  </lightning-card>
+
+  <!--
+    @section Update Case Status Modal
+    Displays a modal dialog allowing users to update case status.
+  -->
+  <template if:true={showUpdateModal}>
+    <section
+      role="dialog"
+      tabindex="-1"
+      class="slds-modal slds-fade-in-open"
+      aria-modal="true"
+    >
+      <div class="slds-modal__container">
+        <!-- Modal Header -->
+        <header class="slds-modal__header">
+          <h2 class="slds-text-heading_medium">
+            {label.MODAL_UPDATE_CASE_STATUS}
+          </h2>
+        </header>
+
+        <!-- Modal Body -->
+        <div class="slds-modal__content slds-p-around_medium">
+          <lightning-record-edit-form
+            object-api-name="Case"
+            record-id={selectedCaseId}
+            onsuccess={handleUpdateSuccess}
+            onerror={handleUpdateError}
+          >
+            <lightning-messages></lightning-messages>
+
+            <!-- Editable Field: Status -->
+            <lightning-input-field field-name="Status"></lightning-input-field>
+
+            <!-- Modal Footer Buttons -->
+            <div class="slds-m-top_small">
+              <lightning-button
+                variant="brand"
+                type="submit"
+                label={label.BUTTON_SAVE}
+              ></lightning-button>
+              <lightning-button
+                variant="neutral"
+                label={label.BUTTON_CANCEL}
+                onclick={closeModal}
+              ></lightning-button>
+            </div>
+          </lightning-record-edit-form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modal Backdrop -->
+    <div class="slds-backdrop slds-backdrop_open"></div>
+  </template>
+</template>

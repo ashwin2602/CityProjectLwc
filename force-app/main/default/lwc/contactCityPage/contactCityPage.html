@@ -1,0 +1,98 @@
+<!-- <template>
+    
+    <div class="contact-container slds-grid slds-wrap">
+        
+        <div class="slds-col slds-size_1-of-2 image-column">
+            <img src={njImage} alt={altText} class="responsive-image"/>
+        </div>
+
+        
+        <div class="slds-col slds-size_1-of-2 contact-info">
+            <h2 class="slds-text-heading_medium slds-m-bottom_medium">
+                New Jersey City Services
+            </h2>
+            <p class="slds-m-bottom_small">
+                We are committed to providing a wide range of city services for residents of New Jersey. 
+                From sanitation and public safety to community programs and infrastructure support, 
+                our goal is to enhance the quality of life for all citizens.
+            </p>
+            <p class="slds-m-bottom_small">
+                New Jersey, located in the Mid-Atlantic region of the United States, is known for its diverse communities, 
+                vibrant cities, and beautiful natural landscapes. Our city administration strives to maintain 
+                transparency, efficiency, and accessibility in all municipal services.
+            </p>
+            <p>
+                For more information about specific city programs or initiatives, residents are encouraged 
+                to visit our official website or contact the relevant department.
+            </p>
+        </div>
+    </div>
+
+    
+    <div class="datatable-section slds-m-top_large">
+        <lightning-card title="Office Contacts" icon-name="standard:account">
+            <div class="datatable-container">
+                <lightning-datatable
+                    key-field="id"
+                    data={data}
+                    columns={columns}
+                    hide-checkbox-column
+                    default-sort-direction="asc"
+                    sorted-by="office">
+                </lightning-datatable>
+            </div>
+        </lightning-card>
+    </div>
+</template> -->
+
+<template>
+    <!-- Image + Article Section -->
+    <div class="contact-container slds-grid slds-wrap">
+        <!-- Left Column: Image -->
+        <div class="slds-col slds-size_1-of-2 image-column">
+            <img src={njImage} alt={altText} class="responsive-image"/>
+        </div>
+
+        <!-- Right Column: Article Only -->
+        <div class="slds-col slds-size_1-of-2 contact-info">
+            <h2 class="slds-text-heading_medium slds-m-bottom_medium">
+                <!-- New Jersey City Services -->
+                {label.Contact_Us_Page_Title}
+            </h2>
+            <p class="slds-m-bottom_small">
+                <!-- We are committed to providing a wide range of city services for residents of New Jersey. 
+                From sanitation and public safety to community programs and infrastructure support, 
+                our goal is to enhance the quality of life for all citizens. -->
+                {label.Contact_Us_Page_Paragraph1}
+            </p>
+            <p class="slds-m-bottom_small">
+                <!-- New Jersey, located in the Mid-Atlantic region of the United States, is known for its diverse communities, 
+                vibrant cities, and beautiful natural landscapes. Our city administration strives to maintain 
+                transparency, efficiency, and accessibility in all municipal services. -->
+               {label.Contact_Us_Page_Paragraph2}
+            </p>
+            <p>
+                <!-- For more information about specific city programs or initiatives, residents are encouraged 
+                to visit our official website or contact the relevant department. -->
+                 {label.Contact_Us_Page_Paragraph3}
+            </p>
+        </div>
+    </div>
+
+    <!-- Full-width Datatable Section -->
+   <div class="datatable-section slds-m-top_large border-divider">
+    <lightning-card title={label.Office_Contacts} icon-name="standard:account">
+        <div class="datatable-container">
+            <lightning-datatable
+                key-field="id"
+                data={data}
+                columns={columns}
+                hide-checkbox-column
+                default-sort-direction="asc"
+                sorted-by="office">
+            </lightning-datatable>
+        </div>
+    </lightning-card>
+</div>
+
+</template>

@@ -1,0 +1,187 @@
+<template>
+  <template if:true={showForm}>
+    <div class="card-wrapper"></div>
+    <lightning-card class="custom-card">
+      <div class="form-title">{cardTitle}</div>
+      <div class="slds-p-around_medium slds-m-vertical_x-small">
+        <!-- Name fields -->
+        <div class="slds-grid slds-gutters">
+          <div class="slds-col slds-size_1-of-2">
+            <lightning-input
+              label={label.First_Name}
+              value={firstName}
+              onchange={handleChange}
+              name="firstName"
+              required
+            >
+            </lightning-input>
+          </div>
+       
+          <div class="slds-col slds-size_1-of-2">
+            <lightning-input
+              label={label.Last_Name}
+              value={lastName}
+              onchange={handleChange}
+              name="lastName"
+              required
+            >
+            </lightning-input>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <lightning-input
+          type="email"
+          label={label.Email}
+          value={email}
+          onchange={handleChange}
+          name="email"
+          required
+        ></lightning-input>
+
+        <!-- Phone -->
+        <!-- <lightning-input type="tel" label={label.Phone} value={phone} onchange={handleChange}
+          name="phone"></lightning-input> -->
+
+        <!-- Phone -->
+        <lightning-input
+          type="tel"
+          label={label.Phone}
+          name="phone"
+          value={phone}
+          onchange={handleChange}
+          pattern="[0-9]{10}"
+          message-when-pattern-mismatch="Please enter a valid 10-digit phone number"
+          maxlength="10"
+          required
+        ></lightning-input>
+
+        <!-- Address -->
+        <lightning-input
+          label={label.Address}
+          value={address}
+          onchange={handleChange}
+          name="address"
+          placeholder={label.Please_select_from_map}
+          required
+        ></lightning-input>
+
+        <!-- Description -->
+        <lightning-textarea
+          label={label.Description}
+          value={description}
+          onchange={handleChange}
+          name="description"
+        ></lightning-textarea>
+
+        <!-- Offensive checkbox -->
+        <div class="slds-m-top_small">
+          <lightning-input
+            type="checkbox"
+            label={label.Is_issue_Offensive}
+            checked={isOffensive}
+            onchange={handleCheckboxChange}
+            name="isOffensive"
+          ></lightning-input>
+        </div>
+
+        <!-- Attachments -->
+        <!-- <div class="slds-m-top_small">
+          <lightning-file-upload
+            label={label.Attachments}
+            name="fileUploader"
+            accept={acceptedFormats}
+            multiple
+            onuploadfinished={handleUploadFinished}
+            class="slds-m-top_small"
+          ></lightning-file-upload>
+        </div> -->
+
+        <div
+          class="slds-m-top_small slds-grid slds-grid_align-spread slds-grid_vertical-align-center"
+        >
+          <!-- File upload -->
+          <lightning-file-upload
+            label={label.Attachments}
+            name="fileUploader"
+            accept={acceptedFormats}
+            multiple
+            onuploadfinished={handleUploadFinished}
+            class="slds-col"
+          ></lightning-file-upload>
+
+          <!-- Uploaded files count -->
+          <div class="slds-col slds-text-body_small slds-align-middle">
+            {uploadedFilesText}
+          </div>
+        </div>
+
+        <!-- reCAPTCHA -->
+        <div class="slds-m-top_small">
+          <iframe
+            src={recaptchaResourceUrl}
+            width="304"
+            height="96"
+            frameborder="0"
+            scrolling="no"
+            style="overflow: hidden"
+          ></iframe>
+        </div>
+
+        <!-- <div class="slds-m-top_small">
+          <lightning-button variant="brand" label={label.Button_Submit} onclick={handleSubmit}
+            disabled={isDisabled}></lightning-button>
+        </div>
+
+        
+        <template if:true={errorMsg}>
+          <div class="slds-text-color_error slds-m-top_x-small">{errorMsg}</div>
+        </template>
+        <template if:true={successMsg}>
+          <div class="slds-text-color_success slds-m-top_x-small">
+            {successMsg}
+          </div>
+        </template> -->
+
+        <!-- Submit Button + Status Messages (side by side) -->
+        <div
+          class="slds-m-top_small slds-grid slds-grid_vertical-align-center slds-grid_align-start"
+        >
+          <!-- Submit Button -->
+          <lightning-button
+            variant="brand"
+            label={label.Button_Submit}
+            onclick={handleSubmit}
+            disabled={isDisabled}
+          ></lightning-button>
+
+          <!-- Status Messages on the right -->
+          <template if:true={errorMsg}>
+            <div
+              class="slds-text-color_error slds-m-left_small slds-text-body_regular"
+            >
+              {errorMsg}
+            </div>
+          </template>
+          <template if:true={successMsg}>
+            <div
+              class="slds-text-color_success slds-m-left_small slds-text-body_regular"
+            >
+              {successMsg}
+            </div>
+          </template>
+        </div>
+
+        <!-- Spinner -->
+        <template if:true={isLoading}>
+          <div class="slds-m-top_small">
+            <lightning-spinner
+              alternative-text="Submitting..."
+              size="medium"
+            ></lightning-spinner>
+          </div>
+        </template>
+      </div>
+    </lightning-card>
+  </template>
+</template>

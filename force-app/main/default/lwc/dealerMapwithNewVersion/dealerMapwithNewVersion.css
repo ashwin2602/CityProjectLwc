@@ -1,0 +1,227 @@
+:host {
+    --slds-c-card-heading-font-size: 1.25rem;
+    --slds-c-card-sizing-border: 5px;
+    --slds-c-card-heading-font-weight: bold;
+    /* Wrap text inside the host */
+  white-space: normal;
+  word-wrap: break-word; /* older syntax */
+  overflow-wrap: break-word; /* modern syntax */
+  word-break: break-word;
+}
+
+/* ---------- Map Container ---------- */
+.map-container-wrapper {
+    position: relative;
+    width: 100%;
+    height: 430px;   /* fixed height for desktop & mobile */
+    overflow: hidden;
+    padding: 0;      /* remove extra padding */
+}
+
+.map-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    
+}
+
+/* ---------- Location Card ---------- */
+.location-card {
+    background: #f8fafc;
+    border-radius: 0.25rem;
+    border: 1px solid #dddbda;
+   
+}
+
+/* ---------- Search Box & Suggestions ---------- */
+.search-wrapper {
+    width: 100%;
+    margin-top: 0;
+}
+.search-container {
+    position: relative;
+}
+.input-with-icon {
+    display: block;
+    width: 100%;
+}
+.search-input-box {
+    width: 100% !important;
+}
+.modern-suggestions-container {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    max-height: 200px;
+    overflow-y: auto;
+    margin-top: 0.25rem;
+    border: 1px solid #dddbda;
+    border-top: none;
+    border-radius: 0 0 0.25rem 0.25rem;
+    background: white;
+    z-index: 7000;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+.suggestion-item {
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid #f3f6f9;
+    cursor: pointer;
+}
+.suggestion-item:hover {
+    background-color: #f8fafc;
+}
+
+/* ---------- Validation Badges ---------- */
+.nj-validation-badge,
+.error-validation-badge,
+.neutral-validation-badge {
+    margin-top: 0.5rem;   /* ✅ added gap between badge & map */
+}
+
+.badge-animation {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem 0.25rem 0.5rem; /* compact top/bottom padding */
+    border-radius: 1rem;  /* tighter curve */
+    min-height: 30px;
+    overflow: hidden;
+    animation: fadeIn 0.4s ease-out;
+    background: linear-gradient(135deg, #e7f5e9 0%, #c8ead1 100%);
+    border: 1px solid rgba(46, 132, 74, 0.3);
+    box-shadow: 0 2px 8px rgba(46, 132, 74, 0.2);
+}
+.error-validation-badge .badge-animation {
+    background: linear-gradient(135deg, #faeae5 0%, #f5d5d0 100%);
+    border: 1px solid rgba(234, 0, 30, 0.3);
+    box-shadow: 0 2px 8px rgba(234, 0, 30, 0.2);
+}
+.neutral-validation-badge .badge-animation {
+    background: linear-gradient(135deg, #f8f9fa 0%, #f1f3f5 100%);
+    border: 1px solid #d8dde6;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+/* Icon inside badge */
+.badge-icon {
+    background: white;
+    border-radius: 50%;
+    padding: 0.25rem;     /* compact icon padding */
+    margin-right: 0.5rem; /* smaller gap to text */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* Text inside badge */
+.badge-content {
+    display: flex;
+    flex-direction: column;
+}
+.badge-text {
+    font-weight: 600;
+    font-size: 0.8rem;
+    line-height: 1.3;
+    color: #2e844a;
+}
+.error-validation-badge .badge-text { color: #ea001e; }
+.neutral-validation-badge .badge-text { color: #3e3e3c; }
+
+.badge-subtext {
+    font-size: 0.7rem;
+    color: #5a8f69;
+    opacity: 0.9;
+}
+.error-validation-badge .badge-subtext { color: #c23934; }
+.neutral-validation-badge .badge-subtext { color: #5f6a77; }
+
+/* Wave animation */
+.badge-wave {
+    position: absolute;
+    top: -50%;
+    left: -25%;
+    width: 150%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 70%);
+    animation: wave 4s infinite linear;
+    opacity: 0.6;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes wave {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+/* ---------- Custom Button ---------- */
+.custom-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.custom-icon {
+    width: 20px;
+    height: 20px;
+    margin-right: 6px;
+    vertical-align: middle;
+}
+
+/* 1️⃣ Remove top padding between lightning-card title and first element */
+:host ::slotted(.slds-card__body),
+:host .slds-card__body {
+    padding-top: 0.25rem !important; /* ↓ reduce default ~1rem to almost none */
+}
+
+/* Optional: also remove padding from your custom wrapper if it adds extra */
+.custom-card-padding {
+    padding-top: 0 !important;
+}
+
+/* 2️⃣ Add a small gap between validation badge and the map */
+.location-card {
+    margin-bottom: 0.75rem; /* ✅ creates breathing space above map */
+}
+
+/* 📱 Mobile only: shrink button & icon */
+@media screen and (max-width: 400px) {
+    .custom-btn {
+        padding: 0.25rem 0.5rem;      /* tighter padding */
+        font-size: 0.75rem;           /* smaller text */
+        gap: 4px;                     /* reduce gap between icon and text */
+    }
+
+    .custom-icon {
+        width: 18px;                  /* shrink icon size */
+        height: 18px;
+        margin-right: 4px;            /* smaller margin */
+    }
+}
+
+@media screen and (max-width: 400px) {
+    .custom-btn {
+        padding: 0.25rem 0.5rem;      /* tighter padding */
+        font-size: 0.75rem;           /* smaller text */
+        gap: 2px;                    /* reduce gap between icon and text */
+        width: auto;                 /* allow width to shrink */
+        max-width: 140px;            /* limit max width for mobile */
+        white-space: nowrap;         /* prevent text wrapping */
+        overflow: hidden;            /* hide overflow if any */
+        text-overflow: ellipsis;    /* show ... if text is too long */
+        display: inline-flex;        /* inline flex to fit content */
+        justify-content: center;
+    }
+
+    .custom-icon {
+        width: 15px;                 /* shrink icon size */
+        height: 15px;
+        margin-right: 4px;           /* smaller margin */
+    }
+}

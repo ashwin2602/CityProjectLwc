@@ -1,0 +1,191 @@
+<!-- <template>
+    <lightning-card class="accessibility-card">
+       
+        <h2 class="custom-section-title">Accessibility Statement</h2>
+
+        <div class="card-body">
+            <section class="accessibility-content" role="region" aria-label="Accessibility Statement Content">
+                
+                <h3 class="first-heading">Our Commitment</h3>
+                <p>
+                    The City of New Jersey is committed to ensuring digital accessibility for all individuals,
+                    including people with disabilities. We continually work to improve the accessibility
+                    of our website in line with Web Content Accessibility Guidelines (WCAG) 2.1 AA standards.
+                </p>
+
+                <h3>Keyboard Navigation</h3>
+                <p>
+                    All interactive elements, including forms, buttons, and links, are fully operable using
+                    a keyboard. Users can navigate with <kbd>Tab</kbd>, <kbd>Shift + Tab</kbd>, and activate actions
+                    using the <kbd>Enter</kbd> or <kbd>Space</kbd> keys.
+                </p>
+                <ul>
+                    <li>SLDS components ensure proper focus management.</li>
+                    <li>No custom scripts disrupt the natural tab order.</li>
+                    <li><code>tabindex="0"</code> is applied where appropriate.</li>
+                </ul>
+
+                <h3>Screen Reader Compatibility</h3>
+                <p>
+                    Our site is compatible with supported screen readers including:
+                </p>
+                <ul>
+                    <li>JAWS with Chrome or Firefox (Windows)</li>
+                    <li>NVDA with Firefox (Windows)</li>
+                    <li>VoiceOver with Safari (macOS & iOS)</li>
+                </ul>
+                <p>
+                    We use semantic HTML, <code>aria-*</code> attributes, and descriptive labels to
+                    ensure assistive technologies convey information accurately.
+                </p>
+
+                <h3>Color Contrast</h3>
+                <p>
+                    We use Salesforce Lightning Design System (SLDS) styling hooks to maintain a minimum
+                    4.5:1 contrast ratio for text. Colors are chosen to meet WCAG 2.1 AA guidelines,
+                    ensuring readability for users with visual impairments.
+                </p>
+
+                <h3>Text Resizing</h3>
+                <p>
+                    Content is built with relative font units (<code>rem</code>, <code>em</code>) to support text scaling
+                    up to 200% without loss of functionality or content.
+                </p>
+
+                <h3>Ongoing Testing</h3>
+                <p>
+                    We regularly test accessibility using:
+                </p>
+                <ul>
+                    <li>Keyboard-only navigation</li>
+                    <li>Screen readers: JAWS, NVDA, VoiceOver</li>
+                    <li>Contrast checker: WebAIM</li>
+                    <li>Automated tools: Lighthouse, axe DevTools</li>
+                </ul>
+
+                <h3>Contact Us</h3>
+                <p>
+                    If you experience any accessibility barriers on our website, please contact us:
+                    <br/>
+                    City of New Jersey <br/>
+                    [Address] <br/>
+                    [Email] <br/>
+                    [Phone]
+                </p>
+
+                <div class="slds-m-top_medium">
+                    <lightning-button 
+                        label="Back to Home"
+                        onclick={navigateHome}
+                        variant="neutral"
+                        icon-name="utility:back"
+                        icon-position="left"
+                        title="Return to Home Page"
+                    ></lightning-button>
+                </div>
+            </section>
+        </div>
+    </lightning-card>
+</template> -->
+
+<template>
+  <lightning-card class="accessibility-card">
+    <h2 class="custom-section-title">{label.Accessibility_Statement}</h2>
+    <div class="card-body">
+      <section
+        class="accessibility-content"
+        role="region"
+        aria-label="Accessibility Statement Content"
+      >
+        <h3 class="first-heading">{label.Our_Commitment}</h3>
+        <p>
+          This Experience Cloud site is designed for universal access, including
+          people with disabilities. We follow the Web Content Accessibility
+          Guidelines (WCAG) 2.1 AA and Salesforce accessibility best practices,
+          including regular audits and improvements[16].
+        </p>
+
+        <h3>{label.Keyboard_Navigation}</h3>
+        <p>
+          All interactive elements (forms, buttons, links, dialogs) support
+          keyboard navigation using <kbd>Tab</kbd>, <kbd>Shift+Tab</kbd>,
+          <kbd>Enter</kbd>, and <kbd>Space</kbd>. The site’s tab order, visible
+          focus indicators, and <code>tabindex="0"</code> ensure logical
+          navigation for all users[6][8].
+        </p>
+        <ul>
+          <li>
+            SLDS base components guarantee default accessibility and focus
+            management[15].
+          </li>
+          <li>No scripts interrupt the standard tab order or focus.</li>
+          <li>Accessible alternatives exist for hover-dependent actions.</li>
+        </ul>
+
+        <h3>{label.Screen_Reader_Compatibility}</h3>
+        <p>This site supports commonly used screen readers:</p>
+        <ul>
+          <li>JAWS (Windows)</li>
+          <li>NVDA (Windows)</li>
+          <li>VoiceOver (macOS/iOS)</li>
+        </ul>
+        <p>
+          All content uses semantic HTML, appropriate
+          <code>aria-*</code> attributes, and descriptive labels for buttons,
+          forms, and important regions, leveraging Salesforce base component
+          accessibility features[6][15].
+        </p>
+
+        <h3>{label.Color_Contrast}</h3>
+        <p>
+          Salesforce Lightning Design System (SLDS) global styling hooks
+          maintain at least a 4.5:1 contrast ratio for text and controls,
+          meeting WCAG 2.1 AA requirements[8].
+        </p>
+
+        <h3>{label.Text_Resizing}</h3>
+        <p>
+          All text uses relative units (<code>rem</code>, <code>em</code>),
+          supporting scaling up to 200% with no loss of content or
+          functionality.
+        </p>
+
+        <h3>{label.Skip_Navigation_Landmarks}</h3>
+        <p>
+          Users can skip to main content with keyboard shortcuts and navigate by
+          landmarks (header, main, navigation, form, footer). These regions are
+          marked up with semantic roles and accessible labels[3][6].
+        </p>
+
+        <h3>{label.Ongoing_Testing}</h3>
+        <p>
+          We audit accessibility regularly via keyboard-only navigation, screen
+          readers (JAWS, NVDA, VoiceOver), contrast tools (WebAIM), and
+          automated tools (axe, Lighthouse). Real-user feedback is encouraged
+          and valued[5].
+        </p>
+
+        <h3>{label.Contact_for_Accessibility_Support}</h3>
+        <p>
+          If you encounter access barriers, please reach our accessibility
+          team:<br />
+          City of New Jersey<br />
+          [Physical Address]<br />
+          [Email Address]<br />
+          [Phone Number]
+        </p>
+
+        <div class="slds-m-top_medium">
+          <lightning-button
+            label={label.Button_Back_to_Home}
+            onclick={navigateHome}
+            variant="neutral"
+            icon-name="utility:back"
+            icon-position="left"
+            title="Return to Home Page"
+          ></lightning-button>
+        </div>
+      </section>
+    </div>
+  </lightning-card>
+</template>

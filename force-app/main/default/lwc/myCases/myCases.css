@@ -1,0 +1,31 @@
+/**
+ * @file MyCases.css
+ * @description
+ * Styles for MyCases Lightning Web Component.
+ * - Provides scrollable table layout with smooth scrollbar styling.
+ * - Enhances visual appeal and user experience.
+ */
+
+/* Scrollable container styling for case table */
+.table-scroll-container {
+  max-height: 350px; /* Displays around 5-6 cases before scrolling */
+  overflow-y: auto; /* Enables vertical scroll bar */
+  overflow-x: hidden; /* Hides horizontal scroll */
+  border-radius: 0.5rem; /* Rounded corners for smooth appearance */
+}
+
+/* Scrollbar width customization */
+.table-scroll-container::-webkit-scrollbar {
+  width: 8px;
+}
+
+/* Scrollbar thumb style (default state) */
+.table-scroll-container::-webkit-scrollbar-thumb {
+  background-color: #ccc; /* Light gray thumb */
+  border-radius: 4px; /* Rounded scrollbar edges */
+}
+
+/* Scrollbar thumb hover effect */
+.table-scroll-container::-webkit-scrollbar-thumb:hover {
+  background-color: #999; /* Darker gray on hover */
+}

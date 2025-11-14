@@ -1,0 +1,21 @@
+<template>
+    <div class="slds-container_center slds-container_x-large">
+        <!-- Services Header -->
+        <h2 class="card-heading">
+            <!-- Select a Service Category -->
+             {label.Services_Header}
+        </h2>
+
+        <!-- Services Grid -->
+        <div class="services-grid slds-m-bottom_x-large">
+            <template for:each={services} for:item="service">
+                <div key={service.id} class="service-grid-item">
+                    <c-service-card image-url={service.imageUrl} title={service.title} description={service.description}
+                    value={service.value}
+                        onserviceselect={handleServiceSelect}>
+                    </c-service-card>
+                </div>
+            </template>
+        </div>
+    </div>
+</template>

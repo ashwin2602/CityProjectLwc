@@ -1,0 +1,87 @@
+.terms-card {
+    --slds-c-card-heading-font-weight: 700;
+    --slds-c-card-heading-font-size: 1.5rem;
+}
+
+.card-body {
+    padding: 0 1rem;
+}
+
+:host {
+    --slds-c-card-heading-font-size: 1.25rem;
+    --slds-c-card-sizing-border: 5px;
+    --slds-c-card-heading-font-weight: bold;
+}
+
+.terms-content {
+    line-height: 1.6;
+    font-size: 1rem;
+    max-height: 75vh;
+    overflow-y: auto;
+    color: var(--lwc-colorTextDefault, #080707);
+    background-color: var(--lwc-colorBackgroundAlt, #ffffff);
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+}
+
+.custom-section-title {
+    font-size: 1.6rem;
+    text-align: center;
+    font-weight: 700;
+    padding-top: 0 !important;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.terms-content h3.first-heading {
+    margin-top: 0.2rem;
+}
+
+.terms-content h3 {
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.terms-content p {
+    margin: 0.3rem 0 1rem 0;
+}
+
+/* Responsive styles – as before */
+@media (max-width: 600px) {
+    .custom-section-title {
+        font-size: 1.3rem;
+    }
+    .terms-content {
+        font-size: 0.9rem;
+        padding: 0.75rem;
+    }
+    .terms-content h3 {
+        font-size: 1.0rem;
+    }
+}
+
+@media (min-width: 601px) and (max-width: 1024px) {
+    .custom-section-title {
+        font-size: 1.5rem;
+    }
+    .terms-content {
+        font-size: 1.0rem;
+        padding: 1rem;
+    }
+    .terms-content h3 {
+        font-size: 1.1rem;
+    }
+}
+
+@media (min-width: 1025px) {
+    .custom-section-title {
+        font-size: 1.8rem;
+    }
+    .terms-content {
+        font-size: 1.1rem;
+        padding: 1.25rem;
+    }
+    .terms-content h3 {
+        font-size: 1.3rem;
+    }
+}

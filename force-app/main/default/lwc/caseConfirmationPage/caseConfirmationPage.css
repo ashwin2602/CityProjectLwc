@@ -1,0 +1,108 @@
+.container {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #fff; /* ✅ white background */
+}
+
+/* Card */
+.confirmation-box {
+  background: rgba(0, 0, 0, 0.05); /* light glassy effect */
+  border-radius: 1rem;
+  padding: 2rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(8px);
+  color: #333;
+  max-width: 600px;
+  width: 90%;
+  animation: fadeInUp 0.9s ease-in-out;
+}
+
+/* Circle container */
+.checkmark-circle {
+  width: 120px;
+  height: 120px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  margin: 0 auto;
+  background: #f9f9f9;
+  box-shadow: 0 0 0 4px rgba(0,0,0,0.05);
+  animation: popIn 0.6s cubic-bezier(.2,.9,.2,1),
+             pulse 1.8s ease-in-out 1.5s infinite;
+  overflow: visible; /* allow stroke fully */
+}
+
+.check-svg {
+  width: 90%;
+  height: 90%;
+  display: block;
+}
+
+/* stroke styling */
+.check-circle,
+.check-path {
+  stroke: #28a745;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  filter: drop-shadow(0 0 6px rgba(40,167,69,0.3));
+}
+
+/* draw animations */
+.check-circle {
+  stroke-dasharray: 301;   /* full circumference */
+  stroke-dashoffset: 301;  
+  animation: drawCircle 0.8s ease forwards;
+}
+
+.check-path {
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: drawCheck 0.45s ease forwards 0.85s;
+}
+
+/* glowing line */
+.glow-line {
+  height: 4px;
+  width: 80%;
+  margin: 1.5rem auto 0;
+  background: linear-gradient(90deg, #00f260, #0575e6, #ff00cc);
+  border-radius: 2px;
+  animation: glowAnim 2s infinite alternate;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popIn {
+  0% { transform: scale(.8); opacity: 0; }
+  60% { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes drawCircle {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes drawCheck {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(40,167,69,0.2); transform: scale(1); }
+  50% { box-shadow: 0 0 20px 4px rgba(40,167,69,0.15); transform: scale(1.02); }
+  100% { box-shadow: 0 0 0 0 rgba(40,167,69,0); transform: scale(1); }
+}
+
+@keyframes glowAnim {
+  from { box-shadow: 0 0 10px #00f260; }
+  to { box-shadow: 0 0 20px #ff00cc; }
+}

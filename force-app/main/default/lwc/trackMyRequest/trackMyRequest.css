@@ -1,0 +1,146 @@
+/**
+ * @file trackMyRequest.css
+ * @description
+ * Stylesheet for the Track My Request Lightning Web Component.
+ * Defines visual hierarchy, spacing, and color theming for cards,
+ * labels, filters, and data display elements.
+ */
+
+:host {
+  /**
+   * @section SLDS Variable Overrides
+   * Customize the default Salesforce Lightning Design System card properties.
+   */
+  --slds-c-card-heading-font-size: 1.25rem;
+  --slds-c-card-sizing-border: 5px;
+  --slds-c-card-heading-font-weight: bold;
+}
+
+/**
+ * @section Card Title
+ * Styles the main title displayed at the top of the lightning-card.
+ */
+.track-card-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #032d60;
+  text-align: center;
+}
+
+/**
+ * @section Form Label
+ * Adjust label appearance and spacing for a more compact layout
+ * between labels and their corresponding input fields.
+ */
+.custom-label {
+  font-weight: bold;
+  color: #16325c;
+  font-size: 0.875rem;
+  display: inline-block;
+  margin-bottom: 0.02rem; /* Minimal spacing below label */
+}
+
+/**
+ * @section Required Field Indicator
+ * Styles the red asterisk shown next to required form fields.
+ */
+.req-asterisk {
+  color: #fb0330f2;
+  margin-left: 0.25rem;
+  font-weight: normal;
+}
+
+/**
+ * @section Form Element Spacing
+ * Minimizes vertical spacing above form elements for tighter layout.
+ */
+.slds-form-element {
+  margin-top: 0.08rem;
+}
+
+/**
+ * @section Filter Section
+ * Adds consistent spacing below the entire filter area.
+ */
+.filters {
+  margin-bottom: 0.9rem;
+}
+
+/**
+ * @section Button Group
+ * Adds small vertical spacing above the buttons container.
+ */
+.buttons {
+  margin-top: 0.2rem;
+}
+
+/**
+ * @section No Data Message
+ * Styles the placeholder message when no case records are found.
+ */
+.no-data-message {
+  text-align: center;
+  color: #5f5f5f;
+  font-size: 1rem;
+  margin-top: 1.5rem;
+  font-weight: 600;
+}
+
+/**
+ * @section Case Count Badge
+ * Styles the badge showing total number of cases.
+ */
+lightning-badge.myBadge {
+  padding: 0 !important;
+  display: inline-block;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+/**
+ * @subsection Badge Internal Styling
+ * Removes background, borders, and extra padding for a cleaner inline look.
+ */
+lightning-badge.myBadge::part(badge) {
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+}
+
+/**
+ * @section Form Element Reset
+ * Ensures form elements have no extra top padding or margins.
+ * This helps reduce unwanted spacing between label and input.
+ */
+.slds-form-element {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/**
+ * @section Scrollable Table
+ * Restricts table height and enables vertical scrolling for cleaner layout.
+ */
+.scrollable-table {
+  max-height: 250px; /* Adjust this value for how many rows you want visible */
+  overflow-y: auto;
+  border-radius: 0.5rem;
+  box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Optional: Smooth scrollbar style */
+.scrollable-table::-webkit-scrollbar {
+  width: 8px;
+}
+
+.scrollable-table::-webkit-scrollbar-thumb {
+  background-color: #d8dde6;
+  border-radius: 4px;
+}
+
+.scrollable-table::-webkit-scrollbar-thumb:hover {
+  background-color: #aab7b8;
+}

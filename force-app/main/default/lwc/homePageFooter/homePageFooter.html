@@ -1,0 +1,42 @@
+<template>
+  <footer class="slds-border_top slds-theme_default city-footer reduced-footer">
+    <div class="slds-grid slds-text-align_left reduced-footer-grid no-wrap-footer">
+      <!-- Legal Section -->
+      <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 reduced-footer-section legal-section">
+        <h3 class="slds-text-title_caps">{label.Legal}</h3>
+        <template for:each={legalLinks} for:item="link">
+          <p key={link.key}>
+            <a
+              href="#"
+              class="slds-text-link"
+              onclick={handleLegalClick}
+              data-page={link.pageName}
+            >
+              {link.label}
+            </a>
+          </p>
+        </template>
+      </div>
+
+      <!-- Contact Section -->
+      <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 reduced-footer-section">
+        <h3 class="slds-text-title_caps slds-p-bottom_xx-small">
+          {label.Contact_Us}
+        </h3>
+        <p>City Office Address</p>
+        <p>📞 Phone: 123-456-7890</p>
+        <p>✉️ Email: support@cityportal.gov</p>
+        <p>📍 Working Hours: Mon–Fri, 9 AM – 5 PM</p>
+      </div>
+
+      <!-- Branding Section -->
+      <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 reduced-footer-section">
+        <h3 class="slds-text-title_caps">© 2025 New Jersey</h3>
+        <p>All Rights Reserved</p>
+        <p class="slds-text-color_weak">
+          Powered by Salesforce Experience Cloud
+        </p>
+      </div>
+    </div>
+  </footer>
+</template>
