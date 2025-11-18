@@ -223,3 +223,94 @@ public with sharing class AgentForceGetCaseInfo {
         return outerList;
     }
 }
+
+
+// public with sharing class AgentForceGetCaseInfo {
+
+//     public class InputWrapper {
+//         @InvocableVariable(required = false)
+//         public Id contactId;
+
+//         @InvocableVariable(required = false)
+//         public String contactEmail;
+//     }
+
+//     public class OutputWrapper {
+//         @InvocableVariable public String CaseNumber;
+//         @InvocableVariable public String Subject;
+//         @InvocableVariable public String Status;
+//         @InvocableVariable public String Type;
+//         @InvocableVariable public String Description;
+//     }
+
+//     @InvocableMethod(
+//         label = 'Get Case Info' 
+//         description = 'Fetches up to 5 recent Case records using ContactId or Email'
+//     )
+//     public static List<List<OutputWrapper>> getCaseInfo(List<InputWrapper> inputs) {
+
+//         List<List<OutputWrapper>> outerList = new List<List<OutputWrapper>>();
+//         List<OutputWrapper> results = new List<OutputWrapper>();
+
+//         if (inputs == null || inputs.isEmpty()) {
+//             outerList.add(results);
+//             return outerList;
+//         }
+
+//         InputWrapper input = inputs[0];
+
+//         // PRIORITY 1 — ContactId
+//         if (input.contactId != null) {
+//             System.debug('Searching Cases using ContactId: ' + input.contactId);
+
+//             List<Case> caseList = [
+//                 SELECT CaseNumber, Subject, Status, Type, Description 
+//                 FROM Case 
+//                 WHERE ContactId = :input.contactId
+//                 ORDER BY CreatedDate DESC 
+//                 LIMIT 5
+//             ];
+
+//             return buildResponse(caseList);
+//         }
+
+//         // PRIORITY 2 — Email
+//         if (!String.isBlank(input.contactEmail)) {
+//             String email = input.contactEmail.trim();
+//             System.debug('Searching Cases using Email: ' + email);
+
+//             List<Case> caseList = [
+//                 SELECT CaseNumber, Subject, Status, Type, Description
+//                 FROM Case
+//                 WHERE Contact.Email = :email 
+//                       OR ContactEmail = :email
+//                 ORDER BY CreatedDate DESC 
+//                 LIMIT 5
+//             ];
+
+//             return buildResponse(caseList);
+//         }
+
+//         System.debug('No ContactId or Email provided — returning empty.');
+//         outerList.add(results);
+//         return outerList;
+//     }
+
+//     private static List<List<OutputWrapper>> buildResponse(List<Case> caseList) {
+//         List<List<OutputWrapper>> responseList = new List<List<OutputWrapper>>();
+//         List<OutputWrapper> result = new List<OutputWrapper>();
+
+//         for (Case c : caseList) {
+//             OutputWrapper o = new OutputWrapper();
+//             o.CaseNumber = c.CaseNumber;
+//             o.Subject = c.Subject;
+//             o.Status = c.Status;
+//             o.Type = c.Type;
+//             o.Description = c.Description;
+//             result.add(o);
+//         }
+
+//         responseList.add(result);
+//         return responseList;
+//     }
+// }

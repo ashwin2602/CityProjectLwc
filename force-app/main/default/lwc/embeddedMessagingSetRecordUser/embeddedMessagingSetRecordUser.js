@@ -38,6 +38,10 @@ export default class EmbeddedMessagingSetRecordUser extends LightningElement {
                        composed: true
                    });
 
+                   console.log('detail', selectedEvent.detail.fname);
+                   console.log('detail', selectedEvent.detail.lname);
+                     console.log('detail', selectedEvent.detail.email);
+                   console.log('after custom event');
 
            // Dispatches the event.
            window.dispatchEvent(selectedEvent);
